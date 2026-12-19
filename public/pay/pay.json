@@ -1,0 +1,15 @@
+{
+  "name": "Neon",
+  "short_name": "Neon",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "serviceworker": {
+    "src": "sw.js",
+    "use_cache": false
+  }
+}
