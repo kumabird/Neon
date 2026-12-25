@@ -1,4 +1,6 @@
 {
   "default_applications": ["/pay/pay.json"],
-  "supported_origins": ["https://*"]
+  "supported_origins": [
+    "https://neon-gateway.onrender.com"
+  ]
 }
