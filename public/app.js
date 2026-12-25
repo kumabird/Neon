@@ -58,10 +58,16 @@
     const details = { total: { label: "Neon demo (no charge)", amount: { currency: "USD", value: "0.00" } } };
     try {
       launchButton.disabled = true; launchButton.querySelector("span:first-child").textContent = "Opening handler…";
-      await saveHistory(url);
       const request = new PaymentRequest([{ supportedMethods, data: { url } }], details);
-      await request.show();
-      toast("ブラウザがハンドラー要求を完了しました。");
+
+      // Call show() before any network await so the browser's transient user
+      // activation from the submit/click event is still available.
+      const paymentPromise = request.show();
+      saveHistory(url).catch(error => console.warn("Neon history save failed:", error));
+
+      const response = await paymentPromise;
+      await response.complete("success");
+      toast("URLの引き渡しを開始しました。");
     } catch (error) {
       const name = error?.name || "Error";
       if (name === "AbortError") toast("リクエストが閉じられました。");
