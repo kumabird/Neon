@@ -1,4 +1,4 @@
-# Neon 2.0
+# Neon 2.1
 
 Node.js/Express + Neon PostgreSQL version of Neon.
 
@@ -11,7 +11,7 @@ Node.js/Express + Neon PostgreSQL version of Neon.
 - `HttpOnly`, `Secure` (production), `SameSite=Strict` session cookie.
 - Per-user favorites and browsing history in Neon PostgreSQL.
 - Admin-only account listing, creation, suspension/reactivation and deletion.
-- Payment Handler / Payment Request experiment retained from the previous version.
+- Payment Handler / Payment Request experiment with a user-activation-safe launch call and a Service Worker/page readiness handshake.
 
 ## Render configuration
 
@@ -20,7 +20,7 @@ Create a **Web Service** from this repository:
 - Runtime: Node
 - Build Command: `npm install`
 - Start Command: `npm start`
-- Health Check Path: `/api/health`
+- Health Check Path: `/health`
 
 Environment variables:
 
@@ -62,7 +62,12 @@ The server creates these tables and indexes on startup.
 ## Important limitations / verification
 
 - This project has not yet been deployed or tested against the user's live Neon project or Render service.
-- The Payment Handler API is experimental and browser-dependent. It is not a real payment processor and does not charge money.
+- The Payment Handler API is experimental and browser-dependent. The handler returns a zero-value acknowledgement after starting the URL handoff; it is not a real payment processor and does not charge money. Actual window behavior must still be verified in the target Chrome version.
 - The URL launcher opens destinations in the browser. It does not proxy, translate, or rewrite destination pages.
 - The admin HTML is served only after server-side admin authorization. The JavaScript and CSS delivered to a browser are still inspectable; no web application can hide code that it sends to a client.
 - The service uses HTTPS on Render for production cookies and secure context APIs.
+
+
+## Uptime monitoring
+
+Use `https://YOUR-DOMAIN/health` as the UptimeRobot HTTP(s) monitor URL. The endpoint is public and returns HTTP 200 with `{ "status": "ok", "database": "connected" }` when the app and database are reachable, or HTTP 503 when the database check fails. The existing `/api/health` endpoint remains available as an alias.
